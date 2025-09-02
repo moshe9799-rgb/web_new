@@ -1,0 +1,21 @@
+{
+  "generated_at": "2025-09-02T08:31:56Z",
+  "source": "snapshot",
+  "items": [
+    {
+      "id": "86b2d7c5-c7d0-41e6-b384-cb26ef7f7c9a",
+      "name": "Generic result token",
+      "lang": "javascript",
+      "severity": "low",
+      "action": "Block",
+      "type": "regex",
+      "triggers": {},
+      "message": "Blocked: token \"result\" detected (rule: Generic result token). Rename or remove the identifier.",
+      "regex_spec": {"flags": ["MULTILINE","IGNORECASE"], "pattern": "\\bresult\\b", "description": "Detect standalone word result"},
+      "status": "active",
+      "version": "1",
+      "updated_at": "2025-09-02T08:20:00Z"
+    }
+  ],
+  "count": 1
+}
