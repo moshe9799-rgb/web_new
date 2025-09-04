@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
-import { ListChecks, RefreshCw, Search, Eye, Edit3, Archive, Play, Trash2, Copy, X, Save, Plus } from 'lucide-react'
+import { ListChecks, RefreshCw, Search, Eye, Edit3, Archive, Play, Trash2, Copy, X, Save, Plus, Sparkles } from 'lucide-react'
+import { generateRuleFromPrompt } from '../services/aiRuleGeneration'
 import { Card, CardContent, CardHeader, CardTitle, Button, Badge, Toast, Input, Select, Drawer, Textarea } from '../components/ui/primitives'
 import { RulesAPI } from '../services/apiClient'
 import fallbackData from '../services/rules_fallback.json'
@@ -420,7 +421,7 @@ export default function RulesView(){
                 </div>
                 <div>
                   <div className='font-semibold mb-1'>Action</div>
-                  <Select value={editForm.action} onChange={e=>setEditForm(f=>({...f, action:e.target.value}))}>{['Block','Warn','Log','Quarantine','Reject'].map(a=> <option key={a}>{a}</option>)}</Select>
+                  <Select value={editForm.action} onChange={e=>setEditForm(f=>({...f, action:e.target.value}))}>{['Block','Warn','Log','Hotspot','Highlight'].map(a=> <option key={a}>{a}</option>)}</Select>
                 </div>
                 <div>
                   <div className='font-semibold mb-1'>Status</div>
@@ -457,7 +458,7 @@ export default function RulesView(){
             </div>
             <div>
               <div className='font-semibold mb-1'>Action</div>
-              <Select value={createForm.action} onChange={e=>setCreateForm(f=>({...f, action:e.target.value}))}>{['Block','Warn','Log','Quarantine','Reject'].map(a=> <option key={a}>{a}</option>)}</Select>
+              <Select value={createForm.action} onChange={e=>setCreateForm(f=>({...f, action:e.target.value}))}>{['Block','Warn','Log','Hotspot','Highlight'].map(a=> <option key={a}>{a}</option>)}</Select>
             </div>
             <div>
               <div className='font-semibold mb-1'>Cost Budget (ms)</div>
